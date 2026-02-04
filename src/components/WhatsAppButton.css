@@ -1,0 +1,96 @@
+/* 
+ * WhatsApp Floating Action Button
+ * 
+ * CRITICAL: This button is rendered via ReactDOM.createPortal directly to document.body
+ * to bypass ALL CSS transform/filter/backdrop-filter containing blocks.
+ * 
+ * DO NOT move this button into any page layout or component.
+ * DO NOT rely on z-index fixes.
+ * DO NOT change position from fixed.
+ */
+
+/* ============================================
+   DESKTOP POSITIONING (default, ≥768px)
+   ============================================ */
+.whatsapp-float-button {
+    /* Core Positioning - Fixed to viewport */
+    position: fixed !important;
+    bottom: 32px !important;
+    /* Desktop: comfortable spacing */
+    right: 32px !important;
+    /* Desktop: comfortable spacing */
+    z-index: 2147483647 !important;
+    /* Maximum possible z-index */
+
+    /* Layout */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    /* Dimensions */
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    min-height: 56px !important;
+
+    /* Appearance */
+    background-color: #25D366 !important;
+    border-radius: 50% !important;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4) !important;
+
+    /* Interaction */
+    cursor: pointer !important;
+    transition: transform 0.3s ease !important;
+
+    /* Force Visibility */
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Hover State - Desktop only (mobile uses touch) */
+@media (hover: hover) and (pointer: fine) {
+    .whatsapp-float-button:hover {
+        transform: scale(1.1) !important;
+        box-shadow: 0 6px 16px rgba(37, 211, 102, 0.5) !important;
+    }
+}
+
+/* Active State - All devices */
+.whatsapp-float-button:active {
+    transform: scale(0.95) !important;
+}
+
+/* ============================================
+   MOBILE POSITIONING (<768px)
+   ============================================ */
+@media only screen and (max-width: 767px) {
+    .whatsapp-float-button {
+        /* Mobile positioning adjustments */
+        bottom: 20px !important;
+        /* Closer to avoid browser UI overlap */
+        right: 20px !important;
+        /* Slightly inset from edge */
+
+        /* Ensure visibility on mobile - MUST BE FIXED NOT ABSOLUTE! */
+        position: fixed !important;
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 2147483647 !important;
+    }
+}
+
+/* ============================================
+   EXTRA SMALL MOBILE (<480px)
+   ============================================ */
+@media only screen and (max-width: 479px) {
+    .whatsapp-float-button {
+        /* Very small screens: adjust for safe area */
+        bottom: 16px !important;
+        right: 16px !important;
+        width: 52px !important;
+        /* Slightly smaller on very small screens */
+        height: 52px !important;
+    }
+}
